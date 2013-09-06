@@ -1,1 +1,1 @@
-If you need to contact one of the automation development team you can find us in [#automation on irc.mozilla.org](https://www.mibbit.com/?url=irc%3A%2F%2Firc.mozilla.org%2F%23automation) or send a message to our [mailing list](https://mail.mozilla.org/listinfo/mozmill-ci).
+If you need to contact one of the automation development team you can find us in [#automation on irc.mozilla.org](https://www.mibbit.com/?url=irc%3A%2F%2Firc.mozilla.org%2F%23automation) or send a message to our [mailing list](https://lists.mozilla.org/listinfo/dev-automation).
