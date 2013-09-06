@@ -1,5 +1,5 @@
 Welcome to the Mozmill CI wiki!
 
-* **[Environments](Environments)**
-* **[Log Files](Log Files)**
-* **[Troubleshooting](Troubleshooting)**
+* **[wiki/Environments](Environments)**
+* **[wiki/Log Files](Log Files)**
+* **[wiki/Troubleshooting](Troubleshooting)**
