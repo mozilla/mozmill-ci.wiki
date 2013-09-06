@@ -6,4 +6,4 @@
 ## Staging
 * Hostname: qa-masterblaster.mv.mozilla.com
 * Dashboard: http://qa-masterblaster.mv.mozilla.com:8080/
-* Path: TBC
+* Path: /home/mozilla/mozmill-ci
