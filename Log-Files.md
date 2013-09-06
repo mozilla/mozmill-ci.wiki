@@ -1,5 +1,3 @@
-# Log Files
-
 ## Pulse
 
 The pulse log files are available via the file system at `%HOME%/log/`
