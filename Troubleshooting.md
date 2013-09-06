@@ -1,1 +1,1 @@
-Tips for when things go wrong..!
+If you encounter issues, try checking the [log files](Log Files), and connecting to the affected node(s) via [VNC](https://en.wikipedia.org/wiki/Virtual_Network_Computing) to see if there's anything suspicious. Check the [environments](Environments) for details of where to find these. If you need more help you can find us in [#automation on irc.mozilla.org](https://www.mibbit.com/?url=irc%3A%2F%2Firc.mozilla.org%2F%23automation) or send a message to our [mailing list](https://mail.mozilla.org/listinfo/mozmill-ci)
