@@ -1,1 +1,3 @@
-Welcome to the mozmill-ci wiki!
+* [Environments](Environments)
+* [Log Files](Log Files)
+* [Troubleshooting](Troubleshooting)
