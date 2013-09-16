@@ -10,4 +10,4 @@ The main Jenkins log file can be accessed via the web dashboard by clicking 'Man
 
 ### Node logs
 
-The node log files are available via the file system at `%HOME%/jenkins-master/slave-*.log`
+The node log files are available via the file system at `%HOME%/jenkins-master/logs/slaves/%NODE%/slave.log*`
