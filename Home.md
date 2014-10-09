@@ -1,3 +1,5 @@
+# Welcome to Mozmill CI
+
 With this project the [Firefox Automation team](https://wiki.mozilla.org/QA/Automation) aims to keep running a continuous integration system for Mozmill tests written for Firefox. As core [Jenkins](https://jenkins-ci.org/) is used and gets enhanced by adding configurations, plugins, and what-ever necessary. 
 
 ## What is the purpose of Mozmill CI?
