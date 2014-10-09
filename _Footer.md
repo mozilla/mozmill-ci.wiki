@@ -1,0 +1,1 @@
+For support questions please get in contact with us via the [dev-automation](https://lists.mozilla.org/listinfo/dev-automation) mailing list or on [IRC](irc://irc.mozilla.org/automation).
