@@ -1,0 +1,53 @@
+Once Mozmill CI has been [set-up](wiki/Installation) you will be ready to start Jenkins, and all the necessary commands. The following sections explain the necessary steps.
+
+## Create the screen session
+Given that multiple commands have to be executed and that those run in parallel, we propose that you make use of _screen_. If you followed the [installation instructions](wiki/Installation), it is already set-up.
+
+To create a screen session with all the necessary virtual windows setup, you want to run the following command in the terminal: `screen -c .screenrc`.
+
+When you want to leave screen, you can press `ctrl-a d`. This will keep screen running in the background until you reconnect with `screen -x`. To completely stop screen you have to close each virtual window first by running `exit`, or pressing `ctrl-a k`.
+
+## Setting up the environment
+Mozmill CI runs in different [environments](wiki/Environments), which include staging and production by default. Make sure to select the correct one before starting Jenkins.
+
+In case of active development you might want to skip this section because you are on the [master branch](https://github.com/mozilla/mozmill-ci/tree/master) already, and there is no need to switch the branch.
+
+### Staging
+Before code and configuration changes are getting pushed to our production system, those have to be verified on staging first. Therefore we have a dedicated [staging system](wiki/Environments#staging-instance) running.
+
+Follow the commands below to setup the code for staging. Best you execute those commands in the window with the name _bash_.
+
+```bash
+git checkout staging
+git reset --hard && git pull origin staging && patch -p1 <config/staging/jenkins.patch
+```
+
+In case of updates on the staging branch, the latest code can be pulled by running the last command from above again.
+
+### Production
+If all the code and configuration changes have been proven to work, those are made active for the production system. There is a dedicated [production system](wiki/Environments#production-instance) running.
+
+Follow the commands below to setup the code for production. Best you execute those commands in the window with the name _bash_.
+
+```bash
+git checkout production
+git reset --hard && git pull origin production && patch -p1 <config/production/jenkins.patch
+```
+
+In case of updates on the production branch, the latest code can be pulled by running the last command from above again.
+
+## Starting Jenkins
+Now with the correct environment set-up, Jenkins itself can be started. For that we recommend you switch to the virtual window called _jenkins_ first. Then execute the command: `./start.py`.
+
+Please note that Jenkins will be downloaded if the required version is not present locally. This will also happen when we update Jenkins to a newer release.
+
+## Starting Mozilla Pulse listeners
+If you want to receive messages from [Mozilla Pulse](https://pulse.mozilla.org/) about new Firefox builds available on ftp.mozilla.org, you will have to connect the individual Pulse listeners.
+
+### Daily builds
+
+### Release builds
+
+### L10n builds
+
+
