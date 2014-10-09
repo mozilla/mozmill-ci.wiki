@@ -42,12 +42,33 @@ Now with the correct environment set-up, Jenkins itself can be started. For that
 Please note that Jenkins will be downloaded if the required version is not present locally. This will also happen when we update Jenkins to a newer release.
 
 ## Starting Mozilla Pulse listeners
-If you want to receive messages from [Mozilla Pulse](https://pulse.mozilla.org/) about new Firefox builds available on ftp.mozilla.org, you will have to connect the individual Pulse listeners.
+If you want to receive messages from [Mozilla Pulse](https://pulse.mozilla.org/) about new Firefox builds available on ftp.mozilla.org, you will have to connect the individual Pulse listeners. 
+
+To connect a listener, the _pulse.py_ script has to be used. It requires an argument to a configuration file, which describes the builds to listen for. Before this script can be executed, the Python environment for Jenkins, created during the installation steps, has to be activated. This can easily be done by running the command `source jenkins-env/bin/activate`.
 
 ### Daily builds
+Daily builds, or also known as nightly builds, are getting produced for Firefox Nightly, Aurora, and the currently supported ESR branches. Usually those builds are released once a day at different times.
+
+To listen for those builds run the following command of the currently active environment. We propose to execute it in the virtual window with the name _daily_.
+
+`./pulse config/%environment%/daily.json`
+
+This script will run forever. You can stop it by pressing `Ctrl+c`.
 
 ### Release builds
+Release builds are getting produced for Firefox Beta, the final Release, and the currently supported ESR branches. Usually those builds are released at [scheduled times](https://wiki.mozilla.org/RapidRelease/Calendar).
+
+To listen for those builds run the following command of the currently active environment. We propose to execute it in the virtual window with the name _release_.
+
+`./pulse config/%environment%/daily.release`
+
+This script will run forever. You can stop it by pressing `Ctrl+c`.
 
 ### L10n builds
+L10n builds are getting produced for Firefox Aurora, Beta, final releases, and the currently supported ESR branches. Given that nearly all localization related changes happen for Firefox Aurora, we focus our testing on those versions. New builds for a locale will appear about one hour after the localizer has landed the changes.
 
+To listen for those builds run the following command of the currently active environment. We propose to execute it in the virtual window with the name _l10n_.
 
+`./pulse config/%environment%/l10n.release`
+
+This script will run forever. You can stop it by pressing `Ctrl+c`.
