@@ -8,7 +8,5 @@ With this project the [Firefox Automation team](https://wiki.mozilla.org/QA/Auto
 ## How does our live system look like?
 For testing all the Firefox builds by running the various test-runs as supported in [mozmill-automation](https://github.com/mozilla/mozmill-automation/), two independent systems have been setup. One system is called _staging_ and used for testing the newest features and bug fixes. Once it's proven that everything works as expected, the production instance is getting updated. If you want to know more about our setup, you should have a look at the [environments](wiki/Environments) page.
 
-
-TODO:
-* [Log Files](wiki/Log Files)
-* [Troubleshooting](wiki/Troubleshooting)
+## Troubleshooting
+In case you are confronted with problems by running Mozmill CI please consult our [troubleshooting page](wiki/Troubleshooting).
