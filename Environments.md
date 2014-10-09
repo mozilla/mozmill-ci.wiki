@@ -1,10 +1,11 @@
-## Production
+## Production instance
 * Hostname: mm-ci-master.qa.scl3.mozilla.com
 * Dashboard: http://mm-ci-master.qa.scl3.mozilla.com:8080/
 * Path: /data/mozmill-ci
-* Nodes: [QA Automation ESX Service > Hardware](https://mana.mozilla.org/wiki/display/websites/QA+Automation+ESX+Service#QAAutomationESXService-Hardware)
+* Nodes: [QA Automation ESX Service > Hardware](https://mana.mozilla.org/wiki/display/websites/QA+Automation+ESX+Service#QAAutomationESXService-ProductionCI)
 
-## Staging
-* Hostname: qa-masterblaster.mv.mozilla.com
-* Dashboard: http://qa-masterblaster.mv.mozilla.com:8080/
-* Path: /home/mozilla/mozmill-ci
+## Staging instance
+* Hostname: mm-ci-staging.qa.scl3.mozilla.com
+* Dashboard: http://mm-ci-staging.qa.scl3.mozilla.com:8080/
+* Path: /home/mozauto/mozmill-ci
+* Nodes: [QA Automation ESX Service > Hardware](https://mana.mozilla.org/wiki/display/websites/QA+Automation+ESX+Service#QAAutomationESXService-StagingCI)
