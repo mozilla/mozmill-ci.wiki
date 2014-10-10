@@ -57,6 +57,8 @@ If you want to receive messages from [Mozilla Pulse](https://pulse.mozilla.org/)
 
 To connect a listener, the _pulse.py_ script has to be used. It requires an argument to a configuration file, which describes the builds to listen for. Before this script can be executed, the Python environment for Jenkins, created during the installation steps, has to be activated. This can easily be done by running the command `source jenkins-env/bin/activate`.
 
+Beside the listed configurations below, we propose that you create your own configuration file before starting the consumer, and set the wanted builds appropriately.
+
 ### Daily builds
 Daily builds, or also known as nightly builds, are getting produced for Firefox Nightly, Aurora, and the currently supported ESR branches. Usually those builds are released once a day at different times.
 
