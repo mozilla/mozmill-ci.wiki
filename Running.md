@@ -39,7 +39,18 @@ In case of updates on the production branch, the latest code can be pulled by ru
 ## Starting Jenkins
 Now with the correct environment set-up, Jenkins itself can be started. For that we recommend you switch to the virtual window called _jenkins_ first. Then execute the command: `./start.py`.
 
+Once started the Jenkins dashboard can be reached by pointing your browser at http://%hostname%:8080/, e.g. if you run it locally it will be [http://localhost:8080/](http://localhost:8080/). It will be ready when you see "Jenkins is fully up and running" in the console output.
+
 Please note that Jenkins will be downloaded if the required version is not present locally. This will also happen when we update Jenkins to a newer release.
+
+If it is the first time you've started Jenkins, or your workspaces have recently been deleted, you will need to run some admin jobs to finish up the initialization phase. Therefore open e.g. http://localhost:8080/view/+admin/ and schedule builds of the following jobs *in order* by clicking the clock icon in the last column.
+
+1. get_mozmill-environments
+2. get_mozmill-tests
+
+Please note to *not* build the trigger-ondemand job!
+
+Now Jenkins is ready to process the first builds.
 
 ## Starting Mozilla Pulse listeners
 If you want to receive messages from [Mozilla Pulse](https://pulse.mozilla.org/) about new Firefox builds available on ftp.mozilla.org, you will have to connect the individual Pulse listeners. 
