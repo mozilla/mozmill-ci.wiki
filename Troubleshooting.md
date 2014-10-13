@@ -7,6 +7,9 @@ It may be that the dashboard is not responding. This can happen if a large numbe
 
 Please note that you should disconnect from screen first before closing the SSH session!
 
+### Jenkins doesn't start
+If Jenkins fails to start it may be due to the default memory requirements. If your machine has less than 2GB of available memory you may need to reduce the values for `Xms` and `Xmx` in `start.py`.
+
 ### Failure when downloading Firefox
 If the is a failure when downloading a Firefox build it may be because the binary is not yet available at the time the build is triggered. If so, a [rebuild](https://wiki.jenkins-ci.org/display/JENKINS/Rebuild+Plugin) is usually enough to get it running again. If the build still cannot be found please observe the console output, and check the listed download location manually. If the build exists, you might face a networking problem. As best you get in contact with us.
 
