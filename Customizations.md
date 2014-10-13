@@ -39,3 +39,8 @@ After Java has been installed open the appropriate node within Jenkins from the 
     http://IP:8080/computer/windows_xp_32_01/
 
 Now click the `Launch` button and the node should automatically connect to the master. It will be used once a job for this type of platform has been requested by the Pulse consumer, or you trigger a build manually.
+
+## Using the Jenkins master as executor
+If you want that the master node also executes jobs you will have to update its labels and add/modify the appropriate platforms, e.g. `master mac 10.7 64bit` for Mac OS X 10.7.
+
+Please note, that instead of the master node we propose to use the existent dummy node as executor. You can connect to it from the same machine.
