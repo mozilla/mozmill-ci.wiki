@@ -85,3 +85,19 @@ To listen for those builds run the following command of the currently active env
 `./pulse config/%environment%/l10n.release`
 
 This script will run forever. You can stop it by pressing `Ctrl+c`.
+
+## Running on-demand tests
+In case of tests, which are not getting triggered via [Mozilla Pulse](http://pulse.mozilla.org/), their execution has to be triggered manually. Therefore the on-demand jobs exist. Follow the steps below to get them started:
+
+1. Open the +admin tab in your Jenkins instance: http://localhost:8080/view/+admin/
+2. Find the 'trigger-ondemand' job and click the clock icon with tooltip 'Schedule a Build'
+4. Upload your ondemand.cfg file (see examples in [/config/ondemand/](https://github.com/whimboo/mozmill-ci/tree/master/config/ondemand))
+5. Click 'Back to Dashboard' link and open the @ondemand tab
+
+If you see an ondemand_* testrun in the middle is blinking and the nodes on the left are not 'idle', your testrun is executing. The results should appear in your dashboard when complete.
+
+## Running tests for builds of project branches
+Beside the mozilla-central branch also project branches exists, which are used by developers for new feature integration work. You will be able to run tests for those builds by executing one of the 'project_*' jobs which can be found under the 'project' view. Keep in mind that you will have to enter the branch name, e.g. 'ux' for the UX branch.
+
+## Uninterrupted Aurora update tests
+After a Firefox release, the source code is merged from default -> aurora and from aurora -> beta. At this point the Aurora updates are temporarily disabled. In order for the Aurora update tests to continue, the channel must be changed from 'aurora' to 'auroratest'. You can do this by configuring the _mozilla-aurora_update_ job via the Jenkins web console and changing the default value for the `CHANNEL` parameter. Note that if a new release of Mozmill CI is made, the default will reset back to 'aurora'.
