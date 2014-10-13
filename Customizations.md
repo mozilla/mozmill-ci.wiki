@@ -44,3 +44,31 @@ Now click the `Launch` button and the node should automatically connect to the m
 If you want that the master node also executes jobs you will have to update its labels and add/modify the appropriate platforms, e.g. `master mac 10.7 64bit` for Mac OS X 10.7.
 
 Please note, that instead of the master node we propose to use the existent dummy node as executor. You can connect to it from the same machine.
+
+## Job priorities
+To allow Mozmill tests to be executed immediately for important builds (e.g. release and beta) priorities are necessary. The same applies to the type of testrun, where some have higher priority.
+
+<table>
+    <tr><td>trigger_ondemand</td><td>1099</td></tr>
+</table>
+<table>
+    <tr><td>ondemand</td><td>1000</td>
+    <tr><td>release-mozilla-release</td><td>800</td>
+    <tr><td>release-mozilla-esr(CUR)</td><td>700</td>
+    <tr><td>release-mozilla-esr(LAST)</td><td>600</td>
+    <tr><td>release-mozilla-beta</td><td>500</td>
+    <tr><td>mozilla-esr</td><td>400</td>
+    <tr><td>mozilla-central</td><td>300</td>
+    <tr><td>mozilla-aurora</td><td>200</td>
+    <tr><td>mozilla-project</td><td>100</td>
+</table>
+<table>
+    <tr><td>update</td><td>60</td>
+    <tr><td>functional</td><td>50</td>
+    <tr><td>endurance</td><td>40</td>
+    <tr><td>remote</td><td>30</td>
+    <tr><td>addon</td><td>20</td>
+    <tr><td>l10n</td><td>10</td>
+</table>
+
+The higher the priority value, the higher the priority the job will have in the queue. For example, mozilla-central_endurance will have a value of 340 (300 + 40) and will therefore be executed before mozilla-aurora_endurance, which will have a value of 240 (200 + 40).
