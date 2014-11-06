@@ -1,6 +1,6 @@
 ## Production instance
-* Hostname: mm-ci-master.qa.scl3.mozilla.com
-* Dashboard: http://mm-ci-master.qa.scl3.mozilla.com:8080/
+* Hostname: mm-ci-production.qa.scl3.mozilla.com
+* Dashboard: http://mm-ci-production.qa.scl3.mozilla.com:8080/
 * Path: /data/mozmill-ci
 * Nodes: [QA Automation ESX Service > Hardware](https://mana.mozilla.org/wiki/display/websites/QA+Automation+ESX+Service#QAAutomationESXService-ProductionCI)
 
