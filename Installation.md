@@ -5,6 +5,7 @@ Before you can install Mozmill CI make sure the following applications and tools
 * [Python 2.7](http://www.python.org/getit/)
 * Python header files (only necessary for Linux, e.g. on Ubuntu the [python-dev](http://packages.ubuntu.com/search?keywords=python-dev) package)
 * [Git](http://git-scm.com/downloads)
+* [Java] (https://www.java.com/en/download/help/index_installing.xml) (Detailed instructions for: [Ubuntu](http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-via-ppa.html))
 
 ## Installation
 There is no installation package available for Mozmill CI. So you will have to use Git to get a copy of all the files. This can be done from within a terminal window by executing the following command:
