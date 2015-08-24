@@ -3,7 +3,8 @@ The following steps will guide you through the setup process of Mozmill CI.
 ## Prerequisites
 Before you can install Mozmill CI make sure the following applications and tools are installed:
 * [Python 2.7](http://www.python.org/getit/)
-* Python header files (only necessary for Linux, e.g. on Ubuntu the [python-dev](http://packages.ubuntu.com/search?keywords=python-dev) package)
+* Python header package (only necessary for Linux, e.g. on Ubuntu the [python-dev](http://packages.ubuntu.com/search?keywords=python-dev) package)
+* libffi and libssl package (necessary for Linux if Python <2.7.10 is in use, e.g. on Ubuntu the libffi-dev and libssl-dev packages)
 * [Git](http://git-scm.com/downloads)
 * [Java] (https://www.java.com/en/download/help/index_installing.xml) (Detailed instructions for: [Ubuntu](http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-via-ppa.html))
 
