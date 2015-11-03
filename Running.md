@@ -47,42 +47,27 @@ If it is the first time you've started Jenkins, or your workspaces have recently
 
 1. get_mozmill-environments
 2. get_mozmill-tests
+3. scripts
 
 Please note to *not* build the trigger-ondemand job!
 
 Now Jenkins is ready to process the first builds.
 
 ## Starting Mozilla Pulse listeners
-If you want to receive messages from [Mozilla Pulse](https://pulse.mozilla.org/) about new Firefox builds available on ftp.mozilla.org, you will have to connect the individual Pulse listeners. 
+If you want to receive messages from [Mozilla Pulse](https://pulseguardian.mozilla.org/) about new Firefox builds available on archive.mozilla.org, you will have to connect the individual Pulse listeners. 
 
-To connect a listener, the _pulse.py_ script has to be used. It requires an argument to a configuration file, which describes the builds to listen for. Before this script can be executed, the Python environment for Jenkins, created during the installation steps, has to be activated. This can easily be done by running the command `source jenkins-env/bin/activate`.
+To connect a listener, the _pulse.py_ script has to be used. It requires an argument to a configuration file, which describes the builds to listen for, e.g. config/dev/pulse.json.
 
 Beside the listed configurations below, we propose that you create your own configuration file before starting the consumer, and set the wanted builds appropriately.
 
-### Daily builds
-Daily builds, or also known as nightly builds, are getting produced for Firefox Nightly, Aurora, and the currently supported ESR branches. Usually those builds are released once a day at different times.
+### Type of builds
+Daily builds, or also known as nightly builds, are getting produced for Firefox Nightly, and Aurora. Usually those builds are released once a day at different times.
 
-To listen for those builds run the following command of the currently active environment. We propose to execute it in the virtual window with the name _daily_.
-
-`./pulse config/%environment%/daily.json`
-
-This script will run forever. You can stop it by pressing `Ctrl+c`.
-
-### Release builds
 Release builds are getting produced for Firefox Beta, the final Release, and the currently supported ESR branches. Usually those builds are released at [scheduled times](https://wiki.mozilla.org/RapidRelease/Calendar).
 
-To listen for those builds run the following command of the currently active environment. We propose to execute it in the virtual window with the name _release_.
+To listen for all those builds run the following command of the currently active environment. We propose to execute it in the virtual window with the name pulse.
 
-`./pulse config/%environment%/daily.release`
-
-This script will run forever. You can stop it by pressing `Ctrl+c`.
-
-### L10n builds
-L10n builds are getting produced for Firefox Aurora, Beta, final releases, and the currently supported ESR branches. Given that nearly all localization related changes happen for Firefox Aurora, we focus our testing on those versions. New builds for a locale will appear about one hour after the localizer has landed the changes.
-
-To listen for those builds run the following command of the currently active environment. We propose to execute it in the virtual window with the name _l10n_.
-
-`./pulse config/%environment%/l10n.release`
+`./pulse config/%environment%/pulse.json`
 
 This script will run forever. You can stop it by pressing `Ctrl+c`.
 
@@ -95,9 +80,6 @@ In case of tests, which are not getting triggered via [Mozilla Pulse](http://pul
 5. Click 'Back to Dashboard' link and open the @ondemand tab
 
 If you see an ondemand_* testrun in the middle is blinking and the nodes on the left are not 'idle', your testrun is executing. The results should appear in your dashboard when complete.
-
-## Running tests for builds of project branches
-Beside the mozilla-central branch also project branches exists, which are used by developers for new feature integration work. You will be able to run tests for those builds by executing one of the 'project_*' jobs which can be found under the 'project' view. Keep in mind that you will have to enter the branch name, e.g. 'ux' for the UX branch.
 
 ## Uninterrupted Aurora update tests
 After a Firefox release, the source code is merged from default -> aurora and from aurora -> beta. At this point the Aurora updates are temporarily disabled. In order for the Aurora update tests to continue, the channel must be changed from 'aurora' to 'auroratest'. You can do this by configuring the _mozilla-aurora_update_ job via the Jenkins web console and changing the default value for the `CHANNEL` parameter. Note that if a new release of Mozmill CI is made, the default will reset back to 'aurora'.
