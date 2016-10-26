@@ -43,20 +43,16 @@ Once started the Jenkins dashboard can be reached by pointing your browser at ht
 
 Please note that Jenkins will be downloaded if the required version is not present locally. This will also happen when we update Jenkins to a newer release.
 
-If it is the first time you've started Jenkins, or your workspaces have recently been deleted, you will need to run some admin jobs to finish up the initialization phase. Therefore open e.g. http://localhost:8080/view/+admin/ and schedule builds of the following jobs *in order* by clicking the clock icon in the last column.
+If it is the first time you've started Jenkins you will have to create the `mozauto` user, which automatically will get admin permissions. Those are needed after a login to trigger any kind of job, or make changes to the configuration. Once done you will need to run some admin jobs to finish up the initialization phase. Therefore open e.g. http://localhost:8080/view/+admin/ and schedule builds of the following jobs *in order* by clicking the clock icon in the last column.
 
-1. get_mozmill-environments
-2. get_mozmill-tests
-3. scripts
-
-Please note to *not* build the trigger-ondemand job!
+1. scripts
 
 Now Jenkins is ready to process the first builds.
 
 ## Starting Mozilla Pulse listeners
 If you want to receive messages from [Mozilla Pulse](https://pulseguardian.mozilla.org/) about new Firefox builds available on archive.mozilla.org, you will have to connect the individual Pulse listeners. 
 
-To connect a listener, the _pulse.py_ script has to be used. It requires an argument to a configuration file, which describes the builds to listen for, e.g. config/dev/pulse.json.
+To connect a listener, the _pulse.py_ script has to be used. It requires an argument to a configuration file, which describes the builds to listen for, e.g. config/dev/pulse.json. It also will read authentication data from .authentication.ini by default. So please make sure to enter the Mozilla Pulse and Jenkins credentials.
 
 Beside the listed configurations below, we propose that you create your own configuration file before starting the consumer, and set the wanted builds appropriately.
 
@@ -74,9 +70,9 @@ This script will run forever. You can stop it by pressing `Ctrl+c`.
 ## Running on-demand tests
 In case of tests, which are not getting triggered via [Mozilla Pulse](http://pulse.mozilla.org/), their execution has to be triggered manually. Therefore the on-demand jobs exist. Follow the steps below to get them started:
 
-1. Open the +admin tab in your Jenkins instance: http://localhost:8080/view/+admin/
+1. Open the +admin tab in your Jenkins instance: http://localhost:8080/view/Ondemand/
 2. Find the 'trigger-ondemand' job and click the clock icon with tooltip 'Schedule a Build'
-4. Upload your ondemand.cfg file (see examples in [/config/ondemand/](https://github.com/whimboo/mozmill-ci/tree/master/config/ondemand))
+4. Upload your ondemand.cfg file (see examples in [/config/ondemand/](https://github.com/mozilla/mozmill-ci/tree/master/config/ondemand))
 5. Click 'Back to Dashboard' link and open the @ondemand tab
 
 If you see an ondemand_* testrun in the middle is blinking and the nodes on the left are not 'idle', your testrun is executing. The results should appear in your dashboard when complete.
